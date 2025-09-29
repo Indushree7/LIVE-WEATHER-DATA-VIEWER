@@ -1,0 +1,183 @@
+/* Universal box-sizing for consistent layout */
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    box-sizing: border-box;
+}
+
+body {
+    background: #222; /* Dark background for the page */
+    display: flex; /* Use flexbox to center content */
+    justify-content: center; /* Center horizontally */
+    align-items: center; /* Center vertically */
+    min-height: 100vh; /* Make sure body takes full viewport height */
+}
+
+.card {
+    width: 90%;
+    max-width: 470px; /* Max width for larger screens */
+    background: linear-gradient(135deg, #00feba, #5b548a); /* Gradient background */
+    color: #fff; /* White text color */
+    margin: 0 auto; /* Center card horizontally (redundant with flexbox body, but good fallback) */
+    border-radius: 20px; /* Rounded corners */
+    padding: 40px 35px; /* Inner spacing */
+    text-align: center; /* Center text within the card */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2); /* Subtle shadow */
+    position: relative; /* For absolute positioning of elements if needed */
+}
+
+.search {
+    width: 100%;
+    display: flex;
+    align-items: center; /* Align items vertically in the center */
+    justify-content: space-between; /* Space out input and button */
+    margin-bottom: 20px; /* Space below search bar */
+}
+
+.search input {
+    border: 0;
+    outline: 0;
+    background: #ebfffc; /* Light background for input */
+    color: #555; /* Darker text for input */
+    padding: 10px 25px;
+    height: 60px;
+    border-radius: 30px; /* Rounded input field */
+    flex: 1; /* Allow input to grow and take available space */
+    margin-right: 16px; /* Space between input and button */
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.search button {
+    border: 0;
+    outline: 0;
+    background: #ebfffc; /* Light background for button */
+    border-radius: 50%; /* Make button circular */
+    width: 60px;
+    height: 60px;
+    cursor: pointer; /* Indicate clickable */
+    display: flex; /* Use flexbox to center image */
+    justify-content: center;
+    align-items: center;
+    transition: background 0.3s ease; /* Smooth transition on hover */
+}
+
+.search button:hover {
+    background: #e0f0f0; /* Slightly darker on hover */
+}
+
+.search button img {
+    width: 20px; /* Adjust search icon size */
+}
+
+/* Weather Display Section */
+.weather {
+    display: none; /* Initially hide the weather details */
+    animation: fadeIn 0.8s forwards; /* Fade-in animation */
+}
+
+.weather-icon {
+    width: 170px;
+    margin-top: 30px;
+    animation: slideInUp 0.8s forwards; /* Animation for the icon */
+}
+
+.weather h1 {
+    font-size: 80px;
+    font-weight: 500;
+}
+
+.weather h2 {
+    font-size: 45px;
+    font-weight: 400;
+    margin-top: -10px; /* Move city name slightly up */
+}
+
+.details {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Space out humidity and wind sections */
+    padding: 0 20px; /* Inner padding for details */
+    margin-top: 50px;
+}
+
+.col {
+    display: flex;
+    align-items: center; /* Align icon and text vertically */
+    text-align: left; /* Align text within column to the left */
+}
+
+.col img {
+    width: 40px;
+    margin-right: 10px; /* Space between icon and text */
+}
+
+.humidity, .wind {
+    font-size: 28px;
+    margin-top: -6px; /* Adjust vertical position of values */
+    font-weight: 600;
+}
+
+.error {
+    text-align: left;
+    margin-left: 10px;
+    font-size: 16px;
+    margin-top: 20px;
+    color: #ffcccc; /* Light red for error text */
+    font-weight: 500;
+    display: none; /* Initially hide the error message */
+    animation: fadeIn 0.5s forwards; /* Fade-in animation for error */
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInUp {
+    from { opacity: 0; transform: translateY(50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive adjustments */
+@media (max-width: 500px) {
+    .card {
+        padding: 30px 20px;
+        margin: 20px auto;
+    }
+    .search input {
+        height: 50px;
+        font-size: 16px;
+    }
+    .search button {
+        width: 50px;
+        height: 50px;
+    }
+    .search button img {
+        width: 16px;
+    }
+    .weather-icon {
+        width: 140px;
+        margin-top: 20px;
+    }
+    .weather h1 {
+        font-size: 65px;
+    }
+    .weather h2 {
+        font-size: 35px;
+    }
+    .details {
+        flex-direction: column; /* Stack humidity and wind vertically */
+        align-items: flex-start; /* Align columns to the left */
+        margin-top: 30px;
+        padding: 0;
+    }
+    .col {
+        margin-bottom: 20px; /* Space between stacked columns */
+    }
+    .col:last-child {
+        margin-bottom: 0;
+    }
+}
